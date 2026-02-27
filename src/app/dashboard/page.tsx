@@ -17,6 +17,7 @@ import {
     TrendingUp,
     Lightbulb,
     FileText,
+    Download,
 } from "lucide-react";
 
 interface ResumeResult {
@@ -134,6 +135,25 @@ export default function DashboardPage() {
         if (score >= 80) return "from-green-500 to-emerald-500";
         if (score >= 60) return "from-yellow-500 to-orange-500";
         return "from-red-500 to-pink-500";
+    };
+
+    const handleDownloadPDF = async () => {
+        const element = document.getElementById("resume-content");
+        if (!element) return;
+
+        // Dynamically import html2pdf to avoid Server-Side Rendering (SSR) issues
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const html2pdf = (await import("html2pdf.js" as any)).default;
+
+        const opt = {
+            margin: [15, 15, 15, 15] as [number, number, number, number],
+            filename: `${githubUsername || 'dev'}_resume.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(element).save();
     };
 
     return (
@@ -319,6 +339,13 @@ export default function DashboardPage() {
                                 >
                                     {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
                                     {copied ? "Copied!" : "Copy"}
+                                </button>
+                                <button
+                                    onClick={handleDownloadPDF}
+                                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-500/20 border border-purple-500/50 text-purple-300 text-sm hover:bg-purple-500/30 transition-all cursor-pointer"
+                                >
+                                    <Download className="w-4 h-4" />
+                                    Download PDF
                                 </button>
                                 <button
                                     onClick={() => setResult(null)}
