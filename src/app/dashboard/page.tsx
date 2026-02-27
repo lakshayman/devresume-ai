@@ -435,7 +435,7 @@ export default function DashboardPage() {
                             <h3 className="text-sm font-medium text-gray-400 mb-6 flex items-center gap-2">
                                 <FileText className="w-4 h-4" /> Generated Resume
                             </h3>
-                            <div className="resume-content prose prose-invert max-w-none">
+                            <div id="resume-content" className="resume-content prose prose-invert max-w-none">
                                 <ReactMarkdown>{result.resumeMarkdown}</ReactMarkdown>
                             </div>
                         </div>
